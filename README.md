@@ -147,7 +147,7 @@ FluidSynth attaches prebuilt binaries to its releases but no source archive, and
 
 ## Updates
 
-The project checks the releases of [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth/releases) every 15 minutes. A release is picked up once it is 24 hours old. The new version and the commit of its tag are then committed to `package.yml` and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built, and a release of an older series, such as a 2.5.x after 2.6.0, is not built.
+The project checks the releases of [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth/releases) several times a day. A release is picked up once it is 24 hours old. The new version and the commit of its tag are then committed to `package.yml` and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built, and a release of an older series, such as a 2.5.x after 2.6.0, is not built.
 
 The images of the current version are also rebuilt when the Ubuntu or Alpine base image changes, the default ones when a new FFmpeg image is published, and all of them at least every 7 days, so distro security fixes reach the current tags. gcem is pinned by hand in `package.yml`. When a FluidSynth release records a new gcem commit, its build stops at the gcem check. Until the gcem version and SHA-256 in `package.yml` are updated, no image is built, and the existing tags get no rebuilds either.
 
